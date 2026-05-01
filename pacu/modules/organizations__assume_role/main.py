@@ -93,15 +93,15 @@ def main(args, pacu_main):
     if args.accounts:
         accounts = args.accounts
     elif args.accounts_file:
-        f = open(args.accounts_file[0],"r")
-        accounts = f.read().splitlines()
-    
+        with open(args.accounts_file[0], "r") as f:
+            accounts = f.read().splitlines()
+
     # Roles Set
     if args.roles:
         roles = args.roles
     elif args.roles_file:
-        f = open(args.roles_file[0],"r")
-        roles = f.read().splitlines()
+        with open(args.roles_file[0], "r") as f:
+            roles = f.read().splitlines()
 
     # Go through each AWS account and each role in wordlist or default and try to assume it
     for account in accounts:

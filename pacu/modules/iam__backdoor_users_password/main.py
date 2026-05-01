@@ -67,9 +67,7 @@ def main(args, pacu_main):
                 users.append(user['UserName'])
     try:
         password_policy = client.get_account_password_policy()
-    except:
-        # Policy unable to be fetched, set to None so that a 128 char password
-        # with all types of characters gets created below
+    except Exception:
         password_policy = None
 
     target_user = ''
@@ -138,9 +136,7 @@ def create_valid_password(password_policy: None) -> str:
         if password_policy['MinimumPasswordLength'] > 0:
             while len(password) < password_policy['MinimumPasswordLength']:
                 password += choice(string.digits)
-    except:
-        # Password policy couldn't be grabbed for some reason, make a max-length
-        # password with all types of characters, so no matter what, it will be accepted.
+    except Exception:
         characters = string.ascii_lowercase + string.ascii_uppercase + string.digits + symbols
         password = ''.join(choice(characters) for _ in range(128))
     return password
