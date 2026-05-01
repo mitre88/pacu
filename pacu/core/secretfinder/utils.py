@@ -35,8 +35,8 @@ def regex_checker(userdata: str) -> Dict[Any, list]:
     results = {}
 
     try:
-        f = open(Path(__file__).parent/'regexs.json')
-        data = f.read()
+        with open(Path(__file__).parent/'regexs.json') as f:
+            data = f.read()
         regexs = json.loads(data)
 
         for key in regexs:
@@ -48,8 +48,6 @@ def regex_checker(userdata: str) -> Dict[Any, list]:
 
     except Exception as e:
         raise e
-
-    f.close()
 
     return results
 
